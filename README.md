@@ -1,91 +1,61 @@
-[README (4).md](https://github.com/user-attachments/files/36817296/README.4.md)
-::: {align="center"}
 # 🌍 Realtime Tracker App
 
-### Real-time location sharing on an interactive map
+**Real-time location sharing on an interactive map**
 
-```{=html}
-<p>
-```
-`<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">`{=html}
-`<img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js">`{=html}
-`<img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO">`{=html}
-`<img src="https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet">`{=html}
-`<img src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap">`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p>
-```
-`<a href="https://github.com/prajwalk990/Realtime-Tracker-App">`{=html}Repository`</a>`{=html}
-· `<a href="https://github.com/prajwalk990">`{=html}GitHub
-Profile`</a>`{=html}
-```{=html}
-</p>
-```
-:::
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=flat-square&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/)
 
 ------------------------------------------------------------------------
 
-## Overview
+## Project Overview
 
-**Realtime Tracker App** is a browser-based location-sharing application
-that lets multiple connected users see each other's current positions on
-a shared, interactive map.
+Realtime Tracker App is a browser-based location-sharing application
+that allows multiple connected users to view one another's live
+positions on a shared, interactive map.
 
-It combines the browser's Geolocation API with **Socket.IO** to send
-location updates to the server and broadcast them to connected clients.
-Each user is represented by a distinct map marker, making it easy to
-distinguish active participants.
+The application combines the browser **Geolocation API** with
+**Socket.IO** to transmit location updates in real time. Each connected
+user is displayed with a distinct map marker, while an active-user panel
+provides a quick view of connected participants and their latest
+coordinates.
 
-## Features
+## Key Features
 
-  -----------------------------------------------------------------------
-  Feature                             Description
-  ----------------------------------- -----------------------------------
-  Live location sharing               Sends the browser's current GPS
-                                      coordinates to the server.
-
-  Multi-user map                      Displays the latest locations of
-                                      connected users together.
-
-  Distinct markers                    Assigns a marker color to each
-                                      socket connection.
-
-  Real-time updates                   Updates marker positions through
-                                      Socket.IO events.
-
-  User names                          Lets users enter a display name,
-                                      retained for the browser session.
-
-  Active user count                   Shows how many clients are
-                                      currently connected.
-
-  Active user panel                   Lists connected users and their
-                                      latest coordinates.
-
-  Permission handling                 Handles denied, unavailable and
-                                      timed-out location requests.
-
-  Disconnect cleanup                  Removes a user's marker when their
-                                      socket disconnects.
-  -----------------------------------------------------------------------
+-   **Live location sharing** --- shares the user's current GPS
+    coordinates.
+-   **Multi-user tracking** --- displays connected users on one
+    interactive map.
+-   **Distinct map markers** --- assigns a different marker color to
+    each connection.
+-   **Real-time synchronization** --- updates marker positions using
+    Socket.IO.
+-   **User identification** --- prompts for a display name and retains
+    it for the browser session.
+-   **Active user count** --- displays the number of connected clients.
+-   **Active user panel** --- lists connected users and their latest
+    coordinates.
+-   **Location permission handling** --- handles denied, unavailable,
+    and timed-out location requests.
+-   **Disconnect handling** --- removes a user's marker when their
+    connection ends.
 
 ## Technology Stack
 
-  Layer                     Technologies
-  ------------------------- ----------------------------
-  Runtime                   Node.js
-  Server                    Express.js
-  Real-time communication   Socket.IO
-  View engine               EJS
-  Map rendering             Leaflet.js
-  Map tiles                 OpenStreetMap
-  Client-side APIs          JavaScript Geolocation API
-  Styling                   HTML5, CSS3
+  Technology                Role
+  ------------------------- ----------------------------------------
+  Node.js                   JavaScript runtime
+  Express.js                Web server
+  Socket.IO                 Real-time, bidirectional communication
+  EJS                       Server-side page rendering
+  Leaflet.js                Interactive map rendering
+  OpenStreetMap             Map tile provider
+  HTML, CSS, JavaScript     Frontend
+  Browser Geolocation API   Device location access
 
-## Application Structure
+## Project Structure
 
 ``` text
 Realtime-Tracker-App/
@@ -96,99 +66,92 @@ Realtime-Tracker-App/
 │   └── index.ejs           # Main application page
 └── public/
     ├── css/
-    │   └── style.css       # Map and interface styling
+    │   └── style.css       # Application styling
     └── js/
-        └── script.js       # Geolocation, map and socket client logic
+        └── script.js       # Map, geolocation and socket logic
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
--   [Node.js](https://nodejs.org/) (with npm)
--   A modern browser with Geolocation API support
+-   [Node.js](https://nodejs.org/) and npm
+-   A modern web browser
 -   Location permission enabled for the application
 
-### 1. Clone the repository
+### Installation
+
+**1. Clone the repository**
 
 ``` bash
 git clone https://github.com/prajwalk990/Realtime-Tracker-App.git
 ```
 
-### 2. Open the project directory
+**2. Move into the project directory**
 
 ``` bash
 cd Realtime-Tracker-App
 ```
 
-### 3. Install dependencies
+**3. Install dependencies**
 
 ``` bash
 npm install
 ```
 
-### 4. Run the application
+**4. Start the development server**
 
 ``` bash
 npm start
 ```
 
-The server starts on port `3000`. Open:
+The server listens on port `3000`. Open the application at:
 
-``` text
-http://localhost:3000
-```
+**http://localhost:3000**
 
-The npm start script runs `nodemon app.js`. If Nodemon is not available,
-you can start the server with:
+> The `npm start` script runs `nodemon app.js`. If Nodemon is
+> unavailable, run `npx nodemon app.js`.
 
-``` bash
-npx nodemon app.js
-```
+## How to Use
 
-## Using the Application
-
-1.  Start the server using `npm start`.
+1.  Start the server.
 2.  Open `http://localhost:3000` in your browser.
 3.  Enter a display name when prompted.
-4.  Select **Allow location** and grant the browser location permission.
-5.  Your location appears as a marker on the map.
+4.  Select **Allow location** and grant the browser permission.
+5.  Your current position appears on the map.
 6.  Open the application in another browser or device connected to the
-    same server to see multiple users.
-7.  Select the **Users** counter to view active users and their
+    same server to view multiple users.
+7.  Select the **Users** counter to see connected users and their
     coordinates.
-8.  Close a browser session to see its marker removed from connected
-    clients.
+8.  When a user disconnects, their marker is removed from the map.
 
-> **Location permission:** Browser geolocation generally works on
-> `localhost` or a secure HTTPS origin. A device accessing the app over
-> a plain HTTP LAN address may not be allowed to share its location.
-
-## How It Works
+## System Workflow
 
 ``` text
-User's Browser
-     |
-     | 1. Requests location permission
-     v
+Browser
+   │
+   ├── Requests location permission
+   │
+   ▼
 Geolocation API
-     |
-     | 2. Sends latitude, longitude and name
-     v
+   │
+   ├── Reads latitude and longitude
+   │
+   ▼
 Socket.IO Client
-     |
-     | 3. send-location
-     v
-Express + Socket.IO Server
-     |
-     | 4. Stores latest location in memory
-     | 5. Broadcasts receive-location
-     v
-Connected Clients
-     |
-     | 6. Updates Leaflet markers and user list
-     v
-Interactive OpenStreetMap
+   │
+   ├── Emits "send-location"
+   │
+   ▼
+Node.js + Express + Socket.IO Server
+   │
+   ├── Stores latest locations in memory
+   ├── Broadcasts "receive-location"
+   │
+   ▼
+Connected Browser Clients
+   │
+   └── Update Leaflet markers and active-user list
 ```
 
 ### Socket.IO Events
@@ -196,50 +159,55 @@ Interactive OpenStreetMap
   ------------------------------------------------------------------------
   Event                    Direction               Purpose
   ------------------------ ----------------------- -----------------------
-  `connection`             Client → Server         Handles a new socket
-                                                   connection.
+  `connection`             Client → Server         Handles a new client
+                                                   connection
 
-  `send-location`          Client → Server         Sends the user's
-                                                   coordinates and display
-                                                   name.
+  `send-location`          Client → Server         Sends coordinates and
+                                                   display name
 
-  `receive-location`       Server → Clients        Broadcasts a user's
-                                                   latest location.
+  `receive-location`       Server → Clients        Broadcasts location
+                                                   updates
 
   `request-active-users`   Client → Server         Requests locations
-                                                   already known by the
-                                                   server.
+                                                   already known to the
+                                                   server
 
-  `user-count`             Server → Clients        Broadcasts the current
-                                                   connected-client count.
+  `user-count`             Server → Clients        Updates the
+                                                   connected-client count
 
   `user-disconnected`      Server → Clients        Notifies clients to
                                                    remove a disconnected
-                                                   user's marker.
+                                                   user's marker
   ------------------------------------------------------------------------
 
-## Important Notes & Limitations
+## Requirements and Notes
 
--   **In-memory state:** Active locations are stored in a JavaScript
-    `Map` on the server. They are not persisted in a database and are
-    lost when the server restarts.
--   **Connected sessions:** This is a live session-based tracker, not a
-    background or permanent tracking service.
--   **Secure context:** Browser location access generally requires HTTPS
-    or localhost.
--   **Network access:** OpenStreetMap tiles and remote client
-    connections require network connectivity.
--   **Privacy:** Users must grant location permission. Only share access
-    with people you trust.
+-   Browser geolocation generally requires a secure context: **HTTPS or
+    localhost**.
+-   Internet access is needed to load OpenStreetMap tiles and connect
+    clients to a remotely hosted server.
+-   Each user must keep an active connection to share live location.
+-   Users must explicitly grant browser location permission.
 
-## Potential Enhancements
+## Current Limitations
 
--   Authentication and private tracking rooms
--   Database-backed user and location management
--   Route history and movement playback
+-   **In-memory location storage:** Active locations are held in a
+    server-side JavaScript `Map` and are lost when the server restarts.
+-   **No persistent accounts:** The current implementation does not
+    include database-backed user accounts.
+-   **Session-based tracking:** The application tracks connected
+    sessions; it is not a permanent background tracking service.
+-   **Deployment security:** A public deployment should use HTTPS and
+    suitable access controls before real location data is shared.
+
+## Potential Improvements
+
+-   User authentication and private tracking rooms
+-   Database integration for persistent user and location data
+-   Location history and route visualization
 -   Shareable room links and QR codes
--   Pause/resume location sharing controls
--   Improved mobile interface
+-   Controls to pause or resume location sharing
+-   Enhanced mobile interface
 -   Production deployment with HTTPS and access controls
 
 ## Author
@@ -247,11 +215,9 @@ Interactive OpenStreetMap
 **Prajwal Kumbhar**
 
 -   GitHub: [@prajwalk990](https://github.com/prajwalk990)
--   Project repository:
+-   Repository:
     [Realtime-Tracker-App](https://github.com/prajwalk990/Realtime-Tracker-App)
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
-**If you find this project useful, consider giving it a ⭐ on GitHub.**
-:::
+If you find this project useful, consider giving the repository a ⭐.
